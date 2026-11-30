@@ -1,0 +1,31 @@
+
+# Virtual environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Temporary test files
+test_file.txt
+mismatch_test.pdf
+
+# Secrets
+.env
+.env.*
+
+# IDE files
+.vscode/
+.idea/
+
+# Temporary uploads
+uploads/
+temp/
+
+# Unnecessary generated datasets
+scanner/dataset/url_dataset.csv
+scanner/dataset/url_features.csv
+
+# Keep training dataset private
+scanner/dataset/url_dataset_cleaned.csv
