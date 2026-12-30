@@ -9,3 +9,4 @@ tldextract
 rapidfuzz
 exifread
 Pillow
+opencv-python-headless
