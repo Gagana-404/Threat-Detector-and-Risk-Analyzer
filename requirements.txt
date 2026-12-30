@@ -8,3 +8,4 @@ gunicorn
 tldextract
 rapidfuzz
 exifread
+Pillow
