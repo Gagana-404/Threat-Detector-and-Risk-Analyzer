@@ -74,14 +74,9 @@ header {
   letter-spacing: -.02em;
 }
 
-/* .mark {
-  width: 26px;
-  height: 26px;
-  background: var(--forest);
-  border-radius: 0 100% 0 100%;
-} */
-
-.mark{flex:none}
+.mark {
+  flex: none;
+}
 
 nav {
   display: flex;
@@ -164,13 +159,16 @@ h2 {
 /* ========================================
    HOMEPAGE HERO
 ======================================== */
+/* ========================================
+   HOMEPAGE HERO
+======================================== */
 
 .hero {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 56px;
-  padding: 88px 32px 96px;
+  gap: 40px;
+  padding: 60px 32px 65px;
 }
 
 .hero .txt {
@@ -204,19 +202,19 @@ h2 {
 
 .art {
   position: relative;
-  flex: 1 1 340px;
-  height: 400px;
-  overflow: hidden;
-  border-radius: 28px;
-  background: var(--pale);
+  flex: 1.3 1 420px;
+  height: auto;
+  overflow: visible;
+  background: transparent;
+  border-radius: 0;
 }
 
-.art i {
-  position: absolute;
+.art img {
   display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
 }
-
-
 /* ========================================
    FEATURES
 ======================================== */
@@ -495,7 +493,6 @@ form {
   margin-bottom: 24px;
 }
 
-/* Email results need more horizontal space */
 .results:has(#emailOutput) {
   max-width: 1120px;
   width: 100%;
@@ -668,9 +665,8 @@ form {
 ======================================== */
 
 #emailOutput {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+  display: block !important;
+  width: 100% !important;
 }
 
 #emailOutput .sc {
@@ -729,21 +725,21 @@ form {
 ======================================== */
 
 #emailOutput .email-results-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  width: 100%;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 24px !important;
+  width: 100% !important;
   align-items: stretch;
 }
 
 #emailOutput .email-results-grid > .note {
-  margin: 0;
+  width: 100%;
   min-width: 0;
+  margin: 0;
   padding: 28px;
+  background: #fff;
   border: 1px solid var(--line);
   border-radius: 16px;
-  background: #FFFFFF;
-  color: var(--muted);
   overflow-wrap: anywhere;
 }
 
@@ -777,131 +773,8 @@ form {
 
 
 /* ========================================
-   FOOTER
+   FILE SCANNER
 ======================================== */
-
-footer {
-  background: var(--paler);
-}
-
-footer .wrap {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 24px;
-  padding-top: 48px;
-  padding-bottom: 48px;
-  color: var(--muted);
-  font-size: 15px;
-}
-
-footer strong {
-  display: block;
-  margin-bottom: 8px;
-  color: var(--ink);
-  font-size: 20px;
-  font-weight: 600;
-}
-
-footer span {
-  display: block;
-  margin-top: 6px;
-}
-
-
-/* ========================================
-   MOBILE RESPONSIVENESS
-======================================== */
-
-@media(max-width: 700px) {
-  #emailOutput .email-results-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media(max-width: 640px) {
-  .wrap {
-    padding-left: 20px;
-    padding-right: 20px;
-  }
-
-  h1 {
-    font-size: 52px;
-  }
-
-  .hero {
-    padding-top: 48px;
-    padding-bottom: 56px;
-  }
-
-  .fhead h1 {
-    font-size: 40px;
-  }
-
-  .srow button {
-    width: 100%;
-  }
-
-  .results {
-    margin: 64px 0 80px;
-  }
-
-  #emailForm {
-    padding: 22px;
-  }
-
-  #emailInput {
-    min-height: 220px;
-    padding: 16px;
-  }
-
-  #emailOutput .sc {
-    padding: 24px;
-    gap: 20px;
-  }
-
-  #emailOutput .note {
-    padding: 20px;
-  }
-
-  #emailOutput .email-results-grid > .note {
-    padding: 20px;
-  }
-}
-
-
-/* EMAIL SCANNER - FORCE TWO COLUMN LAYOUT */
-
-#emailOutput {
-  display: block !important;
-  width: 100% !important;
-}
-
-#emailOutput .email-results-grid {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 24px !important;
-  width: 100% !important;
-}
-
-#emailOutput .email-results-grid > .note {
-  width: 100%;
-  min-width: 0;
-  margin: 0;
-  padding: 28px;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  overflow-wrap: anywhere;
-}
-
-@media (max-width: 700px) {
-  #emailOutput .email-results-grid {
-    grid-template-columns: 1fr !important;
-  }
-}
-
-/* File Scanner upload design */
 
 .file-upload-row {
   display: flex;
@@ -914,7 +787,6 @@ footer span {
 .file-drop-area {
   width: 100%;
   min-height: 240px;
-  box-sizing: border-box;
   border: 2px dashed #8bb88b;
   border-radius: 14px;
   background: #ffffff;
@@ -972,11 +844,6 @@ footer span {
   background: #244b2e;
 }
 
-
-/* ========================================
-   FILE SCANNER - CORRECT TWO COLUMN LAYOUT
-======================================== */
-
 #fileForm {
   width: 100% !important;
   max-width: none !important;
@@ -1002,15 +869,8 @@ footer span {
 }
 
 #fileForm .file-drop-area {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  width: 100%;
   min-height: 280px;
   padding: 30px;
-  box-sizing: border-box;
   border: 2px dashed #8bb88b;
   border-radius: 14px;
   background: #ffffff;
@@ -1021,22 +881,28 @@ footer span {
 #fileForm .file-info-box {
   width: 100%;
   min-width: 0;
-  padding: 28px;
-  box-sizing: border-box;
-  border: 1px solid #d5e5d2;
-  border-radius: 14px;
-  background: #ffffff;
+  padding: 28px 0 !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
 }
 
 #fileForm .file-info-box h3 {
   margin-top: 0;
+  margin-left: 1in !important;
   color: #315e3b;
+}
+
+#fileForm .file-info-box ul {
+  margin-left: 1in !important;
+  padding-left: 22px;
 }
 
 #fileForm .file-info-box li {
   margin-bottom: 16px;
   color: #44603a;
-  line-height: 1.6;
+  font-size: 18px;
+  line-height: 1.7;
 }
 
 #fileForm .file-scan-button {
@@ -1056,32 +922,310 @@ footer span {
   background: #244b2e;
 }
 
+
+/* ========================================
+   IMAGE SCANNER
+======================================== */
+
+/* ========================================
+   IMAGE SCANNER - TWO COLUMN LAYOUT
+======================================== */
+
+#imageForm {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding-top: 40px;
+}
+
+/* Main two-column layout */
+.image-scanner-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+  gap: 45px;
+  align-items: start;
+  width: 100%;
+}
+
+/* Left side - upload area */
+.image-upload-section {
+  width: 100%;
+  min-width: 0;
+}
+
+#imageForm .file-drop-area {
+  width: 100%;
+  min-height: 230px;
+  padding: 35px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  border: 2px dashed #8bb88b;
+  border-radius: 16px;
+  background: #F8FBF5;
+  text-align: center;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+#imageForm .file-drop-area:hover,
+#imageForm .file-drop-area.drag-over {
+  background: var(--paler);
+  border-color: var(--forest);
+}
+
+#imageForm .file-drop-area strong {
+  color: #315e3b;
+  font-size: 19px;
+}
+
+#imageForm .file-drop-area small {
+  color: #718071;
+  font-size: 14px;
+}
+
+#imageForm .file-drop-area #selectedImageName {
+  color: #54865d;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* Scan button */
+#imageForm button[type="submit"] {
+  display: block;
+  width: 220px;
+  min-height: 54px;
+  margin: 20px auto 0;
+  padding: 15px 25px;
+  border: none;
+  border-radius: 10px;
+  background: var(--forest);
+  color: white;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+#imageForm button[type="submit"]:hover {
+  background: var(--ink);
+  transform: translateY(-2px);
+}
+
+#imageForm button[type="submit"]:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Right side - scanner information */
+.image-info {
+  padding: 10px 0;
+}
+
+.image-info h2 {
+  margin-bottom: 18px;
+  color: var(--ink);
+  font-size: 23px;
+}
+
+.image-info ul {
+  padding-left: 22px;
+}
+
+.image-info li {
+  margin-bottom: 15px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.image-info .info-note {
+  margin-top: 20px;
+  color: #71836A;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Results directly below left upload area */
+.image-scanner-layout + .results {
+  width: 100%;
+  max-width: none;
+  margin: 35px 0 100px;
+}
+
+/* Mobile */
 @media (max-width: 700px) {
+  .image-scanner-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  #imageForm .file-drop-area {
+    min-height: 180px;
+  }
+
+  .image-info {
+    padding: 0;
+  }
+
+  #imageForm button[type="submit"] {
+    width: 100%;
+    max-width: 280px;
+  }
+}
+
+
+/* ========================================
+   FOOTER
+======================================== */
+
+footer {
+  background: var(--paler);
+}
+
+footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 48px;
+  padding-bottom: 48px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+footer strong {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+footer span {
+  display: block;
+  margin-top: 6px;
+}
+
+
+/* ========================================
+   RESPONSIVENESS
+======================================== */
+
+@media (max-width: 700px) {
+  #emailOutput .email-results-grid {
+    grid-template-columns: 1fr !important;
+  }
+
   #fileForm .file-upload-row {
     grid-template-columns: 1fr !important;
   }
 }
 
-/* Remove the information box appearance */
-#fileForm .file-info-box {
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  padding: 28px 0 !important;
+@media (max-width: 640px) {
+  .wrap {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  h1 {
+    font-size: 52px;
+  }
+
+  .hero {
+    padding-top: 48px;
+    padding-bottom: 56px;
+  }
+
+  .fhead h1 {
+    font-size: 40px;
+  }
+
+  .srow button {
+    width: 100%;
+  }
+
+  .results {
+    margin: 64px 0 80px;
+  }
+
+  #emailForm {
+    padding: 22px;
+  }
+
+  #emailInput {
+    min-height: 220px;
+    padding: 16px;
+  }
+
+  #emailOutput .sc {
+    padding: 24px;
+    gap: 20px;
+  }
+
+  #emailOutput .note {
+    padding: 20px;
+  }
+
+  #emailOutput .email-results-grid > .note {
+    padding: 20px;
+  }
+
+  #imageForm .file-drop-area {
+    flex-direction: column;
+    min-height: 170px;
+    gap: 10px;
+    padding: 22px;
+  }
+
+  #imageForm button[type="submit"] {
+    width: 100%;
+    max-width: 280px;
+  }
 }
 
-/* Move the points 1 inches to the right */
-#fileForm .file-info-box ul {
-  margin-left: 1in !important;
-  padding-left: 22px !important;
+/* QR Scanner Button */
+#qrForm button[type="submit"] {
+  display: block;
+  width: 220px;
+  min-height: 54px;
+  margin: 22px auto 0;
+  padding: 14px 26px;
+  border: 1px solid #2F5D2A;
+  border-radius: 10px;
+  background: #2F5D2A;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
-/* Increase point font size by 2px */
-#fileForm .file-info-box li {
-  font-size: 18px !important;
-  line-height: 1.7;
+#qrForm button[type="submit"]:hover {
+  background: #1F3A1A;
+  transform: translateY(-2px);
 }
 
-#fileForm .file-info-box h3 {
-  margin-left: 1in !important;
+#qrForm button[type="submit"]:active {
+  transform: translateY(0);
+}
+
+#qrForm button[type="submit"]:focus-visible {
+  outline: 3px solid #BFE0A8;
+  outline-offset: 3px;
+}
+
+#qrForm button[type="submit"]:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
 }

@@ -11,8 +11,8 @@ def analyze_email(parsed_email):
     risk_score = 0
     url_results = []
 
-    sender = headers["from"].lower()
-    reply_to = headers["reply_to"].lower()
+    sender = headers.get("from", "").lower()
+    reply_to = headers.get("reply_to", "").lower()
 
     # Check sender and Reply-To mismatch
     if reply_to and sender and reply_to != sender:
@@ -30,7 +30,9 @@ def analyze_email(parsed_email):
 
     for word in suspicious_words:
         if word in body_lower:
-            warnings.append(f"Suspicious email language detected: {word}")
+            warnings.append(
+                f"Suspicious email language detected: {word}"
+            )
             risk_score += 10
 
     # Check missing sender
@@ -68,6 +70,13 @@ def analyze_email(parsed_email):
         final_result = "Low Risk"
 
     return {
+        "headers": headers,
+        "sender": headers.get("from", ""),
+        "to": headers.get("to", ""),
+        "cc": headers.get("cc", ""),
+        "reply_to": headers.get("reply_to", ""),
+        "subject": headers.get("subject", ""),
+        "date": headers.get("date", ""),
         "result": final_result,
         "risk_score": risk_score,
         "warnings": warnings,
